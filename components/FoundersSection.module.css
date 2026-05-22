@@ -1,5 +1,31 @@
 .founders {
-  background: #1d1d1d;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background image */
+.bgImage {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/founders-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  opacity: 1;
+  z-index: 0;
+  filter: brightness(0.9) saturate(1.2) contrast(1.1);
+}
+
+.bgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(10, 10, 10, 0.4) 0%,
+    rgba(10, 10, 10, 0.1) 50%,
+    rgba(10, 10, 10, 0.4) 100%
+  );
+  z-index: 1;
 }
 
 .title {
@@ -9,89 +35,115 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 30px;
+  gap: 36px;
 }
 
 .card {
-  background: linear-gradient(145deg, #2a2a2a, #222222);
+  background: rgba(20, 20, 20, 0.4);
   border: 1px solid rgba(232, 168, 124, 0.15);
-  border-radius: 20px;
-  padding: 36px 32px;
+  border-radius: 24px;
+  padding: 44px 36px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  transition: border-color 0.3s, box-shadow 0.3s;
+  transition: border-color 0.4s, box-shadow 0.4s, transform 0.4s;
   cursor: default;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
 }
 
 .card:hover {
-  border-color: rgba(232, 168, 124, 0.4);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  border-color: rgba(232, 168, 124, 0.3);
+  box-shadow: 
+    0 20px 50px rgba(0,0,0,0.4),
+    0 0 80px rgba(232, 168, 124, 0.06);
+}
+
+.avatarWrap {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.avatarPhoto {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 24px rgba(232, 168, 124, 0.2);
 }
 
 .avatar {
-  width: 80px;
-  height: 80px;
+  width: 100px;
+  height: 100px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #E8A87C, #d4845a);
-  color: #1d1d1d;
+  background: linear-gradient(135deg, #E8A87C, #c77d4a);
+  color: #0f0f0f;
   font-family: 'Outfit', sans-serif;
-  font-size: 1.8rem;
+  font-size: 2rem;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 16px;
-  box-shadow: 0 8px 20px rgba(232, 168, 124, 0.25);
+  box-shadow: 0 8px 24px rgba(232, 168, 124, 0.25);
 }
 
+
 .name {
-  font-size: 1.4rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
   font-weight: 600;
   color: #E8A87C;
   margin-bottom: 4px;
 }
 
 .role {
-  font-size: 0.82rem;
-  color: rgba(240, 230, 220, 0.5);
-  letter-spacing: 2px;
+  font-size: 0.78rem;
+  color: rgba(240, 230, 220, 0.85);
+  letter-spacing: 3px;
   text-transform: uppercase;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
   display: block;
 }
 
 .bio {
   font-size: 0.95rem;
-  line-height: 1.8;
-  color: rgba(240, 230, 220, 0.75);
+  line-height: 1.85;
+  color: rgba(240, 230, 220, 0.7);
   font-weight: 300;
   text-align: justify;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .emailBtn {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #E8A87C;
+  color: #0f0f0f;
+  background: linear-gradient(135deg, #E8A87C, #c77d4a);
   text-decoration: none;
-  border: 1px solid rgba(232, 168, 124, 0.35);
-  border-radius: 8px;
-  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
   font-size: 0.88rem;
-  transition: background 0.25s, border-color 0.25s;
+  font-weight: 600;
+  transition: all 0.3s ease;
   margin-top: auto;
+  box-shadow: 0 4px 15px rgba(232, 168, 124, 0.3);
 }
 
 .emailBtn:hover {
-  background: rgba(232, 168, 124, 0.1);
-  border-color: #E8A87C;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232, 168, 124, 0.5);
 }
 
 @media (max-width: 700px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 32px 24px;
   }
 }

@@ -2,7 +2,6 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import TiltCard from './TiltCard';
-import ParallaxBackground from './ParallaxBackground';
 import Image from 'next/image';
 import styles from './BlogsSection.module.css';
 
@@ -41,8 +40,9 @@ export default function BlogsSection() {
   const seamlessBlogs = [...dummyBlogs, ...dummyBlogs, ...dummyBlogs];
 
   return (
-    <section className="section" id="blogs" ref={ref} style={{ background: '#f9f4ef', position: 'relative', overflow: 'hidden' }}>
-      <ParallaxBackground targetRef={ref} opacity={0.05} />
+    <section className={`${styles.section} section`} id="blogs" ref={ref}>
+      <div className={styles.bgImage} />
+      <div className={styles.bgOverlay} />
       <div className="max-width" style={{ position: 'relative', zIndex: 1 }}>
         <motion.div
           className="section-title-wrap"
@@ -51,7 +51,7 @@ export default function BlogsSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
-          <h2 className="section-title" style={{ color: '#1d1d1d' }}>Latest Insights</h2>
+          <h2 className="section-title" style={{ color: '#fff', textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>Latest Insights</h2>
         </motion.div>
 
         <motion.div
@@ -65,7 +65,7 @@ export default function BlogsSection() {
             {seamlessBlogs.map((blog, i) => (
               <TiltCard key={i} className={styles.blogCard}>
                 <div className={styles.imageWrap}>
-                  <Image src={blog.image} alt={blog.title} fill sizes="350px" style={{ objectFit: 'cover' }} />
+                  <Image src={blog.image} alt={blog.title} fill sizes="360px" style={{ objectFit: 'cover' }} />
                 </div>
                 <div className={styles.contentWrap}>
                   <div className={styles.date}>{blog.date}</div>

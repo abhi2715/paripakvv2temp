@@ -1,7 +1,7 @@
 'use client';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import ParallaxBackground from './ParallaxBackground';
+import Image from 'next/image';
 import styles from './SamajhSection.module.css';
 
 export default function SamajhSection() {
@@ -48,16 +48,20 @@ export default function SamajhSection() {
   ];
 
   return (
-    <section className={`${styles.section} section`} id="samajh" ref={ref} style={{ position: 'relative', overflow: 'hidden' }}>
-      <ParallaxBackground targetRef={ref} />
-      <div className="max-width" style={{ position: 'relative', zIndex: 1 }}>
+    <section className={`${styles.section} section`} id="samajh" ref={ref}>
+      {/* Background image */}
+      <div className={styles.bgImage} />
+      <div className={styles.bgOverlay} />
+
+      <div className="max-width" style={{ position: 'relative', zIndex: 2 }}>
         <motion.div
           className="section-title-wrap"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <h2 className={`section-title ${styles.title}`}>Samajh</h2>
+          <h2 className={`section-title ${styles.title}`}>समझ</h2>
+          <p className={styles.subtitle}>Samajh — Understanding Beyond Rote Learning</p>
         </motion.div>
 
         <div className={styles.content}>
@@ -70,10 +74,13 @@ export default function SamajhSection() {
               viewport={{ once: true, margin: '-50px' }}
               transition={{ delay: 0.1, duration: 0.6, ease: 'easeOut' }}
             >
-              <img src="/images/Dreams-on-Streets.jpg" alt="Samajh" className={styles.dummyImage} />
+              <div className={styles.imageWrap}>
+                <Image src="/images/samajh-bg.png" alt="Samajh Program" fill sizes="(max-width: 768px) 100vw, 45vw" style={{ objectFit: 'cover' }} />
+                <div className={styles.imageOverlay} />
+              </div>
             </motion.div>
             <motion.div
-              className={styles.description}
+              className={`${styles.description} glass-panel`}
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
@@ -99,12 +106,11 @@ export default function SamajhSection() {
             {features.map((f, i) => (
               <motion.div
                 key={i}
-                className={styles.featureCard}
+                className={`${styles.featureCard} glass-card`}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ delay: 0.1 + i * 0.1, duration: 0.6, ease: 'easeOut' }}
-                whileHover={{ scale: 1.02, y: -4, boxShadow: '0 10px 25px rgba(0,0,0,0.1)' }}
               >
                 <div className={styles.featureIcon}>{f.icon}</div>
                 <h3 className={styles.featureTitle}>{f.title}</h3>

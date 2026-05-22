@@ -1,7 +1,6 @@
 'use client';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import ParallaxBackground from './ParallaxBackground';
 import Image from 'next/image';
 import styles from './AboutSection.module.css';
 
@@ -26,37 +25,32 @@ export default function AboutSection() {
   };
 
   return (
-    <section className={`${styles.about} section`} id="about" ref={ref} style={{ position: 'relative', overflow: 'hidden' }}>
-      <ParallaxBackground targetRef={ref} />
-      <div className="max-width" style={{ position: 'relative', zIndex: 1 }}>
+    <section className={`${styles.about} section`} id="about" ref={ref}>
+      {/* Full-bleed background image */}
+      <div className={styles.bgImage} />
+      <div className={styles.bgOverlay} />
+
+      <div className="max-width" style={{ position: 'relative', zIndex: 2 }}>
         <motion.div
           className="section-title-wrap"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title">About Paripakv</h2>
+          <h2 className={`section-title ${styles.sectionTitle}`}>About Paripakv</h2>
         </motion.div>
 
         <div className={styles.content}>
           <motion.div
-            className={styles.imageCol}
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-          >
-            <div className={styles.dummyImageWrap}>
-              <Image src="/images/education.jpg" alt="About Paripakv" fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: 'cover', borderRadius: '16px' }} />
-            </div>
-          </motion.div>
-          <motion.div
-            className={styles.textCol}
+            className={`${styles.textCol} glass-panel`}
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: '-50px' }}
           >
+            <motion.div className={styles.badge} variants={itemVariants}>
+              <span>Section 8 Company</span>
+            </motion.div>
             <motion.p variants={itemVariants}>
               Paripakv Foundation is a <strong>Section 8 company</strong> set up with the exclusive objective
               of providing quality education to underprivileged students via various targeted intervention programs.

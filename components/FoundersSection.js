@@ -1,8 +1,8 @@
 'use client';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import Image from 'next/image';
 import TiltCard from './TiltCard';
-import ParallaxBackground from './ParallaxBackground';
 import styles from './FoundersSection.module.css';
 
 const founders = [
@@ -10,12 +10,14 @@ const founders = [
     name: 'Pooja Sharma',
     role: 'Co-Founder',
     initials: 'PS',
+    photo: '/images/pooja-sharma.jpeg',
     bio: 'Pooja Sharma has spent 25 years being a technologist for the banking industry. She holds an MBA from Indian Institute of Management, Bangalore in Finance & International Business. Besides work, she actively supports the causes of education and women empowerment. She has been associated with schools for the underprivileged in the Gurgaon area for the last 2 years.',
   },
   {
     name: 'Harmendra Gandhi',
     role: 'Co-Founder',
     initials: 'HG',
+    photo: null,
     bio: 'Harmendra Gandhi is an IIT Kanpur and IIM Bangalore graduate who has worked in areas of finance and portfolio management for the past 25 years. He has also been deeply involved in NGOs in the education sector, specially in fund raising and governance.',
   },
 ];
@@ -25,9 +27,12 @@ export default function FoundersSection() {
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section className={`${styles.founders} section`} id="founders" ref={ref} style={{ position: 'relative', overflow: 'hidden' }}>
-      <ParallaxBackground targetRef={ref} />
-      <div className="max-width" style={{ position: 'relative', zIndex: 1 }}>
+    <section className={`${styles.founders} section`} id="founders" ref={ref}>
+      {/* Background image */}
+      <div className={styles.bgImage} />
+      <div className={styles.bgOverlay} />
+
+      <div className="max-width" style={{ position: 'relative', zIndex: 2 }}>
         <motion.div
           className="section-title-wrap"
           initial={{ opacity: 0, y: 30 }}
@@ -48,7 +53,15 @@ export default function FoundersSection() {
               transition={{ delay: 0.2 + i * 0.2, duration: 0.9, type: 'spring', bounce: 0.4 }}
             >
               {/* Avatar */}
-              <div className={styles.avatar}>{f.initials}</div>
+              <div className={styles.avatarWrap}>
+                {f.photo ? (
+                  <div className={styles.avatarPhoto}>
+                    <Image src={f.photo} alt={f.name} fill sizes="100px" style={{ objectFit: 'cover' }} />
+                  </div>
+                ) : (
+                  <div className={styles.avatar}>{f.initials}</div>
+                )}
+              </div>
               <h3 className={styles.name}>{f.name}</h3>
               <span className={styles.role}>{f.role}</span>
               <p className={styles.bio}>{f.bio}</p>

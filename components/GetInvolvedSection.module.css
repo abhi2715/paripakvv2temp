@@ -1,50 +1,123 @@
 .section {
-  background: #1d1d1d;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background image */
+.bgImage {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/joinus-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  opacity: 1;
+  z-index: 0;
+  filter: brightness(0.9) saturate(1.2) contrast(1.1);
+}
+
+.bgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(10, 10, 10, 0.4) 0%,
+    rgba(10, 10, 10, 0.1) 50%,
+    rgba(10, 10, 10, 0.4) 100%
+  );
+  z-index: 1;
 }
 
 .title {
   color: #E8A87C !important;
 }
 
+.subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: rgba(240, 230, 220, 0.85);
+  margin-top: 8px;
+  font-weight: 300;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 28px;
 }
 
 .card {
-  background: linear-gradient(145deg, #252525, #1e1e1e);
-  border: 1px solid rgba(232, 168, 124, 0.12);
-  border-radius: 20px;
-  padding: 36px 28px;
+  background: rgba(20, 20, 20, 0.45);
+  border: 1px solid rgba(232, 168, 124, 0.15);
+  border-radius: 24px;
+  padding: 40px 30px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  gap: 18px;
+  transition: border-color 0.4s, box-shadow 0.4s, transform 0.4s;
   cursor: default;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.card:hover {
+  border-color: rgba(232, 168, 124, 0.3);
+  box-shadow: 
+    0 20px 50px rgba(0,0,0,0.6),
+    0 0 60px rgba(232, 168, 124, 0.08);
+  transform: translateY(-5px);
+}
+
+.cardNumber {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: rgba(232, 168, 124, 0.4);
+  line-height: 1;
+  pointer-events: none;
+  transition: color 0.4s;
+}
+
+.card:hover .cardNumber {
+  color: rgba(232, 168, 124, 0.8);
 }
 
 .iconWrap {
   width: 64px;
   height: 64px;
-  background: rgba(232, 168, 124, 0.08);
-  border-radius: 16px;
+  background: rgba(232, 168, 124, 0.06);
+  border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(232, 168, 124, 0.15);
+  border: 1px solid rgba(232, 168, 124, 0.1);
+  transition: background 0.3s, border-color 0.3s, transform 0.3s;
+}
+
+.card:hover .iconWrap {
+  background: rgba(232, 168, 124, 0.12);
+  border-color: rgba(232, 168, 124, 0.25);
+  transform: scale(1.05);
 }
 
 .cardTitle {
-  font-size: 1.3rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
   font-weight: 600;
   color: #E8A87C;
 }
 
 .cardDesc {
   font-size: 0.92rem;
-  line-height: 1.75;
-  color: rgba(240, 230, 220, 0.7);
+  line-height: 1.8;
+  color: rgba(240, 230, 220, 0.65);
   font-weight: 300;
   flex: 1;
 }
@@ -52,22 +125,24 @@
 .cardBtn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   color: #E8A87C;
   text-decoration: none;
-  border: 1px solid rgba(232, 168, 124, 0.3);
-  border-radius: 8px;
-  padding: 10px 18px;
+  border: 1px solid rgba(232, 168, 124, 0.25);
+  border-radius: 10px;
+  padding: 12px 22px;
   font-size: 0.88rem;
   font-weight: 500;
-  transition: background 0.25s, border-color 0.25s;
+  transition: all 0.3s ease;
   margin-top: auto;
   align-self: flex-start;
 }
 
 .cardBtn:hover {
-  background: rgba(232, 168, 124, 0.1);
+  background: rgba(232, 168, 124, 0.12);
   border-color: #E8A87C;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(232, 168, 124, 0.15);
 }
 
 @media (max-width: 900px) {
@@ -75,5 +150,8 @@
     grid-template-columns: 1fr;
     max-width: 500px;
     margin: 0 auto;
+  }
+  .card {
+    padding: 32px 24px;
   }
 }

@@ -13,9 +13,16 @@ const galleryItems = [
   { src: '/images/images.jpeg', text: 'Empowering Youth' },
 ];
 
-function GalleryCard({ item, onClick }) {
+function GalleryCard({ item, onClick, index }) {
   return (
-    <div className={styles.card} onClick={onClick} style={{ cursor: 'pointer' }}>
+    <motion.div
+      className={styles.card}
+      onClick={onClick}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-50px' }}
+      transition={{ delay: index * 0.08, duration: 0.6, ease: 'easeOut' }}
+    >
       <div className={styles.imageWrap}>
         <Image src={item.src} alt={item.text} fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
         <div className={styles.overlay} />
@@ -23,21 +30,13 @@ function GalleryCard({ item, onClick }) {
       <div className={styles.textWrap}>
         <h3>{item.text}</h3>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 export default function GallerySection() {
   const [selectedImage, setSelectedImage] = useState(null);
   const ref = useRef(null);
-  
-  // Parallax effect for the section background
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"]
-  });
-  
-  const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
 
   useEffect(() => {
     if (selectedImage) {
@@ -48,22 +47,20 @@ export default function GallerySection() {
   }, [selectedImage]);
 
   return (
-    <section className="section" id="gallery" style={{ background: '#1d1d1d', position: 'relative', overflow: 'hidden' }} ref={ref}>
-      <motion.div 
-        style={{ 
-          position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, 
-          backgroundImage: 'url(/images/background.jpeg)', 
-          backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.05,
-          y 
-        }} 
-      />
+    <section className="section" id="gallery" style={{ background: '#0f0f0f', position: 'relative', overflow: 'hidden' }} ref={ref}>
       <div className="max-width" style={{ position: 'relative', zIndex: 1 }}>
-        <div className="section-title-wrap">
+        <motion.div
+          className="section-title-wrap"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
           <h2 className="section-title" style={{ color: '#E8A87C' }}>Impact in Action</h2>
-        </div>
+        </motion.div>
         <div className={styles.grid}>
           {galleryItems.map((item, i) => (
-            <GalleryCard key={i} item={item} onClick={() => setSelectedImage(item)} />
+            <GalleryCard key={i} item={item} index={i} onClick={() => setSelectedImage(item)} />
           ))}
         </div>
       </div>

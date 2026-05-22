@@ -1,17 +1,28 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
   padding: 20px 0;
+}
+
+.grid > *:nth-child(1) {
+  grid-column: span 2;
+  grid-row: span 1;
 }
 
 .card {
   position: relative;
-  height: 250px;
-  border-radius: 16px;
+  height: 280px;
+  border-radius: 20px;
   overflow: hidden;
   background: #111;
-  clip-path: inset(0 0 0 0 round 16px);
+  clip-path: inset(0 0 0 0 round 20px);
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+
+.card:hover {
+  transform: scale(1.02);
 }
 
 .imageWrap {
@@ -20,14 +31,19 @@
   left: 0;
   width: 100%;
   height: 100%;
+  transition: transform 0.6s ease;
+}
+
+.card:hover .imageWrap {
+  transform: scale(1.08);
 }
 
 .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+  background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.15) 50%, transparent 100%);
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.3s ease;
 }
 
 .textWrap {
@@ -35,44 +51,49 @@
   inset: 0;
   display: flex;
   align-items: flex-end;
-  padding: 40px;
+  padding: 32px;
   z-index: 10;
-  will-change: opacity;
+  will-change: opacity, transform;
   opacity: 1;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .card:hover .textWrap {
   opacity: 0;
+  transform: translateY(10px);
 }
 
 .card:hover .overlay {
-  opacity: 0;
+  opacity: 0.3;
 }
 
 .textWrap h3 {
   font-family: 'Outfit', sans-serif;
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: #E8A87C;
   text-transform: uppercase;
   text-shadow: 0 4px 12px rgba(0,0,0,0.8);
   margin: 0;
+  letter-spacing: 1px;
 }
 
 @media (max-width: 768px) {
   .grid {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 20px;
+  }
+  .grid > *:nth-child(1) {
+    grid-column: span 1;
   }
   .card {
-    height: 300px;
+    height: 260px;
   }
   .textWrap {
     padding: 24px;
   }
   .textWrap h3 {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
   }
 }
 
@@ -80,7 +101,8 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(0, 0, 0, 0.9);
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -93,10 +115,11 @@
   max-width: 1000px;
   height: 80vh;
   background: #111;
-  border-radius: 16px;
+  border-radius: 20px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  border: 1px solid rgba(232, 168, 124, 0.15);
 }
 
 .closeBtn {
@@ -104,22 +127,25 @@
   top: 20px;
   right: 20px;
   z-index: 10;
-  background: rgba(0,0,0,0.5);
-  border: none;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.1);
   color: white;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: all 0.3s;
 }
 
 .closeBtn:hover {
   background: var(--peach);
   color: var(--dark);
+  border-color: var(--peach);
+  transform: rotate(90deg);
 }
 
 .lightboxImageWrap {
@@ -133,12 +159,13 @@
   padding: 20px;
   text-align: center;
   background: #111;
-  border-top: 1px solid #333;
+  border-top: 1px solid rgba(232, 168, 124, 0.1);
 }
 
 .lightboxText h3 {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Playfair Display', 'Outfit', serif;
   font-size: 1.5rem;
   color: var(--peach);
   margin: 0;
+  font-weight: 500;
 }

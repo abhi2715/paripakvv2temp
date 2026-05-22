@@ -1,13 +1,50 @@
 .section {
-  background: #E8A87C;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background image */
+.bgImage {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/hero/image_5.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  opacity: 1;
+  z-index: 0;
+  filter: brightness(0.9) saturate(1.2);
+}
+
+.bgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 10, 10, 0.4) 0%,
+    rgba(10, 10, 10, 0.1) 40%,
+    rgba(10, 10, 10, 0.4) 100%
+  );
+  z-index: 1;
 }
 
 .title {
-  color: #1d1d1d !important;
+  color: #E8A87C !important;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-top: 8px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
 }
 
 .section :global(.section-title-wrap)::after {
-  background: #1d1d1d;
+  background: linear-gradient(90deg, transparent, #E8A87C, transparent);
 }
 
 .content {
@@ -25,30 +62,44 @@
 
 .imageCol {
   width: 100%;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
 }
 
-.dummyImage {
+.imageWrap {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+  height: 380px;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.2),
+    0 0 0 1px rgba(0,0,0,0.05);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 50%,
+    rgba(15, 15, 15, 0.2) 100%
+  );
+  pointer-events: none;
 }
 
 .description {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
   text-align: left;
+  padding: 40px;
 }
 
 .description p {
-  font-size: 1rem;
-  line-height: 1.8;
-  color: #1d1d1d;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: rgba(240, 230, 220, 0.85);
   font-weight: 300;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
 }
 
 .featureGrid {
@@ -58,24 +109,22 @@
 }
 
 .featureCard {
-  background: #1d1d1d;
-  border-radius: 16px;
-  padding: 28px 20px;
+  padding: 30px 22px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  cursor: default;
-  transition: box-shadow 0.3s, transform 0.3s;
+  gap: 14px;
 }
 
 .featureIcon {
   font-size: 2.2rem;
   margin-bottom: 4px;
+  opacity: 0.9;
 }
 
 .featureTitle {
+  font-family: 'Outfit', sans-serif;
   font-size: 1rem;
   font-weight: 600;
   color: #E8A87C;
@@ -83,15 +132,15 @@
 
 .featureDesc {
   font-size: 0.85rem;
-  line-height: 1.65;
-  color: rgba(240, 230, 220, 0.7);
+  line-height: 1.7;
+  color: rgba(240, 230, 220, 0.65);
   font-weight: 300;
 }
 
 .emailCta {
   display: flex;
   justify-content: center;
-  margin-top: 10px;
+  margin-top: 20px;
 }
 
 @media (max-width: 900px) {
@@ -101,6 +150,9 @@
   }
   .featureGrid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .imageWrap {
+    height: 280px;
   }
 }
 

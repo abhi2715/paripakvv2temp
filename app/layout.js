@@ -1,4 +1,5 @@
 import './globals.css';
+import SmoothScroll from '../components/SmoothScroll';
 
 export const metadata = {
   title: 'Paripakv Foundation – Empowering Through Education',
@@ -14,7 +15,9 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body>{children}</body>
+      <body>
+        <SmoothScroll>{children}</SmoothScroll>
+      </body>
     </html>
   );
 }

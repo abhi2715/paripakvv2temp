@@ -2,7 +2,6 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import TiltCard from './TiltCard';
-import ParallaxBackground from './ParallaxBackground';
 import styles from './GetInvolvedSection.module.css';
 
 const cards = [
@@ -51,9 +50,12 @@ export default function GetInvolvedSection() {
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section className={`${styles.section} section`} id="get-involved" ref={ref} style={{ position: 'relative', overflow: 'hidden' }}>
-      <ParallaxBackground targetRef={ref} />
-      <div className="max-width" style={{ position: 'relative', zIndex: 1 }}>
+    <section className={`${styles.section} section`} id="get-involved" ref={ref}>
+      {/* Background image */}
+      <div className={styles.bgImage} />
+      <div className={styles.bgOverlay} />
+
+      <div className="max-width" style={{ position: 'relative', zIndex: 2 }}>
         <motion.div
           className="section-title-wrap"
           initial={{ opacity: 0, y: 30 }}
@@ -61,6 +63,7 @@ export default function GetInvolvedSection() {
           transition={{ duration: 0.6 }}
         >
           <h2 className={`section-title ${styles.title}`}>Get Involved</h2>
+          <p className={styles.subtitle}>Join our mission to transform education across India</p>
         </motion.div>
 
         <div className={styles.grid}>
@@ -71,8 +74,9 @@ export default function GetInvolvedSection() {
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
-              transition={{ delay: 0.1 + i * 0.1, duration: 0.6, ease: 'easeOut' }}
+              transition={{ delay: 0.1 + i * 0.12, duration: 0.6, ease: 'easeOut' }}
             >
+              <div className={styles.cardNumber}>{String(i + 1).padStart(2, '0')}</div>
               <div className={styles.iconWrap}>{card.icon}</div>
               <h3 className={styles.cardTitle}>{card.title}</h3>
               <p className={styles.cardDesc}>{card.desc}</p>

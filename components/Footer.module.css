@@ -1,12 +1,12 @@
 .footer {
-  background: #111;
-  border-top: 1px solid rgba(232, 168, 124, 0.12);
+  background: #0a0a0a;
+  border-top: 1px solid rgba(232, 168, 124, 0.08);
 }
 
 .inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 48px 40px 36px;
+  padding: 56px 40px 40px;
   display: flex;
   align-items: flex-start;
   gap: 40px;
@@ -17,28 +17,29 @@
 .left {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
 .logo {
   width: 52px;
   height: 52px;
   object-fit: cover;
-  border-radius: 10px;
-  border: 1px solid rgba(232, 168, 124, 0.3);
+  border-radius: 12px;
+  border: 1px solid rgba(232, 168, 124, 0.2);
 }
 
 .name {
-  font-family: 'Outfit', sans-serif;
-  font-size: 1.1rem;
+  font-family: 'Playfair Display', 'Outfit', serif;
+  font-size: 1.15rem;
   font-weight: 700;
   color: #E8A87C;
 }
 
 .tagline {
   font-size: 0.78rem;
-  color: rgba(240, 230, 220, 0.45);
-  margin-top: 3px;
+  color: rgba(240, 230, 220, 0.35);
+  margin-top: 4px;
+  letter-spacing: 0.5px;
 }
 
 .links {
@@ -48,14 +49,15 @@
 }
 
 .link {
-  color: rgba(240, 230, 220, 0.6);
+  color: rgba(240, 230, 220, 0.5);
   text-decoration: none;
   font-size: 0.88rem;
-  transition: color 0.2s;
+  transition: color 0.3s, padding-left 0.3s;
 }
 
 .link:hover {
   color: #E8A87C;
+  padding-left: 4px;
 }
 
 .right {
@@ -81,10 +83,10 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  color: rgba(240, 230, 220, 0.6);
+  color: rgba(240, 230, 220, 0.5);
   text-decoration: none;
   font-size: 0.85rem;
-  transition: color 0.2s;
+  transition: color 0.3s;
 }
 
 .ghLink:hover {
@@ -92,16 +94,17 @@
 }
 
 .bottom {
-  border-top: 1px solid rgba(232, 168, 124, 0.08);
-  padding: 18px 40px;
+  border-top: 1px solid rgba(232, 168, 124, 0.06);
+  padding: 20px 40px;
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 0.78rem;
-  color: rgba(240, 230, 220, 0.35);
+  font-size: 0.75rem;
+  color: rgba(240, 230, 220, 0.25);
+  letter-spacing: 0.5px;
 }
 
 @media (max-width: 700px) {
